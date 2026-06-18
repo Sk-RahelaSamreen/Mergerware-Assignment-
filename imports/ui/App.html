@@ -1,0 +1,39 @@
+<body>
+    {{> mainContainer }}
+</body>
+
+<template name="mainContainer">
+    <div class="container">
+        <header>
+            <h1>Task Manager</h1>
+        </header>
+
+        <form class="new-task">
+            <div class="input-group">
+                <input type="text" name="text" placeholder="What needs to be done?" required autocomplete="off" />
+                <select name="category" class="category-select">
+                    <option value="Work">Work</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Urgent">Urgent</option>
+                </select>
+            </div>
+            <button type="submit" class="add-btn">+ Add Task</button>
+        </form>
+
+        <ul id="task-list" class="task-list">
+            {{#each tasks}}
+                {{> task}}
+            {{/each}}
+        </ul>
+    </div>
+</template>
+
+<template name="task">
+    <li class="task-item">
+        <div class="task-content">
+            <span class="drag-handle" title="Drag to reorder">⋮⋮</span>
+            <span class="text">{{text}}</span>
+        </div>
+        <span class="badge badge-{{category}}">{{category}}</span>
+    </li>
+</template>
